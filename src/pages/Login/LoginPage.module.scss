@@ -1,0 +1,21 @@
+@use "@/common/styles/variables" as var;
+
+.title {
+  font-size: 48px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.submit {
+  margin-top: 9px;
+  margin-bottom: 20px;
+}
+
+.link {
+  font-family: "MateSC";
+  color: var.$accent-color;
+}

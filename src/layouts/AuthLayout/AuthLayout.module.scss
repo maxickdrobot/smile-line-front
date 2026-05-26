@@ -1,0 +1,21 @@
+@use "@/common/styles/variables" as var;
+
+.wrapper {
+  justify-content: center;
+  align-items: center;
+}
+
+.auth {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 90%;
+  max-width: 550px;
+  padding: 30px;
+  background-color: var.$light-color;
+  border-radius: 16px;
+}
+
+.logo {
+  margin-bottom: 10px;
+}

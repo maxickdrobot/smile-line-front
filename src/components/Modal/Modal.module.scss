@@ -1,0 +1,53 @@
+@use "@/common/styles/variables" as var;
+
+.backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal {
+  background-color: var.$primary-background;
+  padding: 1.5rem;
+  border-radius: 12px;
+  width: 90%;
+  min-width: 250px;
+  max-width: 450px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+
+  h2 {
+    font-size: 24px;
+    text-align: center;
+  }
+}
+
+.error {
+  border: 4px solid var.$error-color;
+  box-shadow: 0 4px 20px rgba(var.$error-color, 0.2);
+}
+
+.success {
+  border: 4px solid var.$accent-color;
+  box-shadow: 0 4px 20px rgba(var.$accent-color, 0.2);
+}
+
+// .warning {
+//   border: 4px solid $warning-color;
+//   box-shadow: 0 4px 20px rgba($warning-color, 0.2);
+// }
+
+// .info {
+//   border: 4px solid $info-color;
+//   box-shadow: 0 4px 20px rgba($info-color, 0.2);
+// }

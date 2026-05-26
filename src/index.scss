@@ -1,0 +1,56 @@
+@font-face {
+  font-family: "MateSC";
+  src:
+    url("@/assets/fonts/MateSC/MateSC-Regular.woff2") format("woff2"),
+    url("@/assets/fonts/MateSC/MateSC-Regular.woff") format("woff");
+
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "IMFellGreatPrimerSC";
+  src:
+    url("@/assets/fonts/IMFellGreatPrimerSC/IMFellGreatPrimerSC-Regular.woff2") format("woff2"),
+    url("@/assets/fonts/IMFellGreatPrimerSC/IMFellGreatPrimerSC-Regular.woff") format("woff");
+
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Joan";
+  src:
+    url("@/assets/fonts/Joan/Joan-Regular.woff2") format("woff2"),
+    url("@/assets/fonts/Joan/Joan-Regular.woff") format("woff");
+
+  font-weight: 400;
+  font-style: normal;
+}
+
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Joan";
+}
+
+form {
+  width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "MateSC";
+  font-weight: 400;
+}

@@ -1,0 +1,101 @@
+@use "@/common/styles/variables" as var;
+@use "sass:color";
+
+.button {
+  position: relative;
+  padding: 10px 20px;
+  font-size: 1rem;
+  font-family: MateSC;
+  color: var.$light-color;
+  background-color: var.$accent-color;
+  border: none;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.5s ease 0s;
+  z-index: 1;
+}
+
+.default {
+  width: 100%;
+  font-size: 24px;
+  border-radius: 5px;
+
+  &:disabled {
+    color: var.$gray-color;
+    background-color: var.$accent-disabled;
+    cursor: default;
+
+    &:hover,
+    &:focus {
+
+      &::after,
+      &::before {
+        width: 0;
+        height: 0;
+      }
+    }
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 100%;
+    background-color: var.$accent-hover;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: all 0.3s ease 0s;
+    z-index: -1;
+  }
+
+  &:hover,
+  &:focus {
+    &::after {
+      left: 50%;
+      width: 100%;
+      border-radius: 5px;
+    }
+  }
+}
+
+.error {
+  background-color: var.$error-color;
+
+  &::after {
+    background-color: var.$error-hover;
+  }
+}
+
+// .success {
+//   background-color: $accent-color;
+
+//   &::after {
+//     background-color: $accent-hover;
+//   }
+// }
+
+// .warning {
+//   background-color: $warning-color;
+
+//   &::after {
+//     background-color: $warning-hover;
+//   }
+// }
+
+// .info {
+//   background-color: $info-color;
+
+//   &::after {
+//     background-color: $info-hover;
+//   }
+// }
+
+.text {
+  width: auto;
+  padding: 0;
+  color: var.$accent-color;
+  background-color: transparent;
+  border-radius: 0;
+}

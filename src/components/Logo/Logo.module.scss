@@ -1,0 +1,31 @@
+@use "@/common/styles/variables" as var;
+
+.logo {
+    display: block;
+    font-family: "IMFellGreatPrimerSC";
+    text-shadow: 0 4px 4px var.$shadow-color;
+
+    &.size-sm {
+        font-size: 24px;
+    }
+
+    &.size-md {
+        font-size: 32px;
+    }
+
+    &.size-lg {
+        font-size: 64px;
+    }
+
+    &.disabled {
+        cursor: default;
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    .logoLink {
+        text-decoration: none;
+        color: var.$accent-color;
+    }
+
+}

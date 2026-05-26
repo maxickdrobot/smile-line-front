@@ -1,0 +1,29 @@
+@use "@/common/styles/variables" as var;
+
+.loading {
+  padding: 20px;
+}
+
+.loadingCircle {
+  width: 50px;
+  height: 50px;
+  border: 10px solid var.$light-color;
+  border-top: 10px solid var.$accent-color;
+  border-radius: 50%;
+  filter: drop-shadow(0px 0px 5px var.$shadow-color);
+  transform: rotate(0deg);
+  animation-name: rotating;
+  animation-timing-function: ease;
+  animation-duration: 2s;
+  animation-iteration-count: infinite;
+}
+
+@keyframes rotating {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
