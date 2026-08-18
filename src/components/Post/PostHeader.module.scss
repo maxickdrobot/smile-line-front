@@ -1,0 +1,56 @@
+@use "@/common/styles/variables" as var;
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.username {
+  color: var.$accent-color;
+}
+
+.menuWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.menuBtn {
+  color: var.$accent-color;
+  font-size: 20px;
+}
+
+.dropdown {
+  position: absolute;
+  right: 0;
+  top: 30px;
+  background: var.$primary-background;
+  border: 1px solid var.$gray-color;
+  border-radius: 8px;
+  min-width: 120px;
+  padding: 6px;
+  z-index: 10;
+}
+
+.deleteBtn {
+  width: 100%;
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  color: var.$reject-color;
+  padding: 8px;
+
+  &:hover {
+    background: var.$reject-color;
+    color: var.$light-color;
+  }
+}

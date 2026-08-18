@@ -1,10 +1,16 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { ERROR_MESSAGES } from "@/constants/errorMessages";
 
 export function useFetch(url, options) {
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+
+  const [trigger, setTrigger] = useState(0);
+
+  const refetch = useCallback(() => {
+    setTrigger((prev) => prev + 1);
+  }, []);
 
   useEffect(() => {
     if (!url) return;
@@ -28,7 +34,7 @@ export function useFetch(url, options) {
         } catch {
           data = {};
         }
-        console.log(data);
+
         if (!res.ok) {
           const code = data?.code || "NETWORK_ERROR";
 
@@ -58,7 +64,7 @@ export function useFetch(url, options) {
     fetchData();
 
     return () => controller.abort();
-  }, [url, options]);
+  }, [url, options, trigger]);
 
-  return { result, loading, error };
+  return { result, loading, error, refetch };
 }

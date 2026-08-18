@@ -10,6 +10,8 @@ import HomePage from "../pages/Home/HomePage.jsx";
 import { PATHS } from "./routs.js";
 import ProtectedRoute from "./ProtectedRouter.jsx";
 import Verification from "../pages/Verification/Verification.jsx";
+import FriendsPage from "../pages/Friends/FriendsPage.jsx";
+import NotFoundPage from "../pages/PageNotFound/NotFoundPage.jsx";
 
 export const router = createBrowserRouter([
   {
@@ -40,7 +42,15 @@ export const router = createBrowserRouter([
       {
         path: PATHS.HOME,
         element: <HomePage />,
-      }
+      },
+      {
+        path: PATHS.FRIENDS,
+        element: <FriendsPage />
+      }, {
+        path: "*",
+        element: <NotFoundPage />,
+      },
     ],
   },
+
 ]);

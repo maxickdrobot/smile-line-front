@@ -4,6 +4,8 @@ import { useDispatch, useSelector } from "react-redux";
 import { logout } from "../../redux/auth/authThunks";
 import { PATHS } from "../../router/routs";
 import { useEffect } from "react";
+import Header from "../../components/Header/Header";
+import styles from "./MainLayout.module.scss";
 
 const MainLayout = () => {
   const dispatch = useDispatch();
@@ -14,14 +16,8 @@ const MainLayout = () => {
 
   return (
     <div className="wrapper">
-      <header>
-        Main header{" "}
-        <Button onClick={handleLogout}>
-          Logout
-        </Button>
-      </header>
-
-      <main>
+      <Header />
+      <main className={styles.main}>
         <Outlet />
       </main>
     </div>

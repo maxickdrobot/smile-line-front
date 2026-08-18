@@ -1,0 +1,12 @@
+.list {
+  display: flex;
+  gap: 20px;
+}
+
+.link {
+  font-size: 20px;
+
+  &.active {
+    text-decoration: underline 1px;
+  }
+}

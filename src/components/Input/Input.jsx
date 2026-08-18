@@ -10,6 +10,8 @@ const Input = forwardRef((props, ref) => {
         placeholder = "",
         label = "",
         id: externalId,
+        withError = true,
+        leftIcon,
         ...rest
     } = props;
 
@@ -18,13 +20,25 @@ const Input = forwardRef((props, ref) => {
 
     return (
         <div className={clsx(styles.inputBox, className)}>
-            <div className={styles.inputArea}>
-                <label htmlFor={id} className={styles.label}>{label}</label>
+            {label && (
+                <label htmlFor={id} className={styles.label}>
+                    {label}
+                </label>
+            )}
+
+            <div className={styles.inputWrapper}>
+                {leftIcon && (
+                    <label htmlFor={id} className={styles.leftIcon}>
+                        {leftIcon}
+                    </label>
+                )}
+
                 <input
                     id={id}
                     ref={ref}
                     onChange={onChange}
                     className={clsx(styles.input, {
+                        [styles.withIcon]: leftIcon,
                         [styles.error]: error,
                     })}
                     placeholder={placeholder}
@@ -32,7 +46,12 @@ const Input = forwardRef((props, ref) => {
                 />
             </div>
 
-            {error && <p className={styles.errorMessage}>{error}</p>}
+
+            {(error || withError) ? (
+                <p className={clsx(styles.errorMessage)}>
+                    {error}
+                </p>
+            ) : null}
         </div>
     );
 });

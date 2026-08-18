@@ -11,10 +11,15 @@
 
     &.size-md {
         font-size: 32px;
+
     }
 
     &.size-lg {
         font-size: 64px;
+
+        .logoLink {
+            color: var.$accent-color;
+        }
     }
 
     &.disabled {
@@ -25,7 +30,8 @@
 
     .logoLink {
         text-decoration: none;
-        color: var.$accent-color;
+        color: var.$light-color;
+        ;
     }
 
 }

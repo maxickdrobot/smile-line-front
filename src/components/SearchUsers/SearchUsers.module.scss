@@ -1,0 +1,14 @@
+.searchIcon {
+  background: url("@/assets/icons/search.svg");
+}
+
+.searchUsers {
+  margin: 30px 0;
+}
+
+.userList {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 25px;
+}

@@ -60,6 +60,14 @@
   }
 }
 
+.reject {
+  background-color: var.$reject-color;
+
+  &::after {
+    background-color: var.$reject-hover;
+  }
+}
+
 .error {
   background-color: var.$error-color;
 
@@ -68,34 +76,19 @@
   }
 }
 
-// .success {
-//   background-color: $accent-color;
-
-//   &::after {
-//     background-color: $accent-hover;
-//   }
-// }
-
-// .warning {
-//   background-color: $warning-color;
-
-//   &::after {
-//     background-color: $warning-hover;
-//   }
-// }
-
-// .info {
-//   background-color: $info-color;
-
-//   &::after {
-//     background-color: $info-hover;
-//   }
-// }
-
 .text {
+  display: block;
   width: auto;
   padding: 0;
   color: var.$accent-color;
   background-color: transparent;
   border-radius: 0;
+}
+
+.icon {
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
 }

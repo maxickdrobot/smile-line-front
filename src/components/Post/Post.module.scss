@@ -1,0 +1,47 @@
+@use "@/common/styles/variables" as var;
+
+
+.text {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.images {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  img {
+    width: 90%;
+    max-width: 760px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+  }
+}
+
+.controlls {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin-bottom: 15px;
+}
+
+.likeCount,
+.comentsCount {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 20px;
+}
+
+.likeIcon {
+  background-image: url("@/assets/icons/like.svg");
+}
+
+.unlikeIcon {
+  background-image: url("@/assets/icons/unlike.svg");
+}
+
+.comentIcon {
+  background-image: url("../../assets/icons/coment.svg");
+}

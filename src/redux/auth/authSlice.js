@@ -6,6 +6,7 @@ const initialState = {
   user: null,
   loading: false,
   error: null,
+  isAuthChecked: false,
   modal: {
     open: false,
     message: null,
@@ -90,11 +91,13 @@ const authSlice = createSlice({
       })
       .addCase(me.fulfilled, (state, action) => {
         state.loading = false;
-        state.user = action.payload.user;
+        state.user = action.payload;
+        state.isAuthChecked = true;
       })
       .addCase(me.rejected, (state, action) => {
         state.loading = false;
         state.user = null;
+        state.isAuthChecked = true;
         state.error = action.payload;
       })
 

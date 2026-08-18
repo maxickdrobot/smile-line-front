@@ -1,0 +1,57 @@
+@use "@/common/styles/variables" as var;
+
+.comment {
+  display: flex;
+  width: 90%;
+  gap: 15px;
+  padding: 15px;
+  box-shadow: 0px 4px 8px var.$shadow-color;
+  border-radius: 8px;
+  align-self: flex-end;
+}
+
+.commentHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.commentContent {
+  flex: 1;
+}
+
+.username {
+  color: var.$accent-color;
+  font-size: 20px;
+}
+
+.deleteBtn {
+  color: var.$reject-color;
+  font-size: 14px;
+  padding: 4px 8px;
+  font-size: 20px;
+  border-radius: 8px;
+
+  &:hover {
+    background: var.$reject-color;
+    color: var.$light-color;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.text {
+  margin: 5px 0 0;
+  font-size: 20px;
+  color: var.$dark-color;
+}
+
+.date {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  color: var.$gray-color;
+}

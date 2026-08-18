@@ -1,0 +1,72 @@
+@use "@/common/styles/variables" as var;
+
+.createComment {
+  display: flex;
+  gap: 15px;
+  padding: 20px;
+  box-shadow: 0px 4px 8px var.$shadow-color;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.createCommentInp {
+  flex: 1;
+
+  input {
+    border-bottom: 3px solid var.$accent-color;
+  }
+}
+
+.createCommentBtn {
+  width: auto;
+}
+
+.comments {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.loading,
+.empty {
+  text-align: center;
+  padding: 20px;
+  color: var.$gray-color;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-top: 20px;
+  padding: 15px;
+}
+
+.pageBtn {
+  padding: 8px 16px;
+  background: transparent;
+  border: 1px solid var.$gray-color;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 14px;
+
+  &:hover:not(:disabled) {
+    background: var.$accent-color;
+    color: var.$light-color;
+    border-color: var.$accent-color;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.pageInfo {
+  font-size: 14px;
+  color: var.$dark-color;
+}

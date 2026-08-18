@@ -1,0 +1,59 @@
+@use "@/common/styles/variables" as var;
+
+.user {
+  position: relative;
+  flex-direction: row;
+  align-items: center;
+  width: 100%;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  border: none;
+  margin: 10px 0;
+}
+
+.userLink {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  color: var.$dark-color;
+}
+
+.avatar {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+  }
+}
+
+.username {
+  font-size: 24px;
+  color: var.$accent-color;
+}
+
+.controlls {
+  display: flex;
+  gap: 20px;
+}
+
+.sendRequestIcon {
+  background-image: url(@/assets/icons/sendRequest.svg);
+}
+
+.cancelRequestIcon {
+  background-image: url(@/assets/icons/cancelRequest.svg);
+}
+
+.deleteUserIcon {
+  background-image: url(@/assets/icons/deleteUser.svg);
+}
+
+
+.acceptRequstIcon {
+  background-image: url(@/assets/icons/acceptRequst.svg);
+}

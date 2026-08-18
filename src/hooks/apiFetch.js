@@ -1,23 +1,35 @@
+import { ERROR_MESSAGES } from "../constants/errorMessages";
+
 export const apiFetch = async (url, options = {}) => {
-  const res = await fetch(`http://localhost:3000/api${url}`, {
-    credentials: "include",
-    headers: {
-      "Content-Type": "application/json",
-      ...(options.headers || {}),
-    },
-    ...options,
-  });
+  const isFormData = options.body instanceof FormData;
 
-  const data = await res.json().catch(() => ({}));
+  try {
+    const res = await fetch(`http://localhost:3000/api${url}`, {
+      credentials: "include",
+      ...options,
+      headers: {
+        ...(isFormData ? {} : { "Content-Type": "application/json" }),
+        ...(options.headers || {}),
+      },
+    });
 
-  if (!res.ok) {
+    const data = await res.json().catch(() => ({}));
+
+    if (!res.ok) {
+      throw {
+        status: res.status,
+        message: ERROR_MESSAGES[data.code || "NETWORK_ERROR"],
+        code: data.code || "NETWORK_ERROR",
+        data,
+      };
+    }
+
+    return data;
+  } catch (error) {
     throw {
-      status: res.status,
-      message: data.message || "Request error",
-      code: data.code || "NETWORK_ERROR",
-      data,
+      status: error.status,
+      message: ERROR_MESSAGES[error.code || "NETWORK_ERROR"],
+      code: error.code || "NETWORK_ERROR",
     };
   }
-
-  return data;
 };

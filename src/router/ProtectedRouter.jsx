@@ -3,9 +3,11 @@ import { useSelector } from "react-redux";
 import { PATHS } from "./routs";
 
 const ProtectedRoute = ({ children }) => {
-  const { loading, user } = useSelector((state) => state.auth);
+  const { user, isAuthChecked } = useSelector((state) => state.auth);
 
-  if (loading) return <div>Loading...</div>;
+  if (!isAuthChecked) {
+    return <div>Loading...</div>;
+  }
 
   if (!user) {
     return <Navigate to={PATHS.LOGIN} replace />;
@@ -13,5 +15,4 @@ const ProtectedRoute = ({ children }) => {
 
   return children;
 };
-
 export default ProtectedRoute;
